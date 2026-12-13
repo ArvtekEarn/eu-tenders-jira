@@ -1,0 +1,200 @@
+{
+ "notices": [
+  {
+   "deadline-receipt-tender-date-lot": [
+    "2026-12-28+01:00"
+   ],
+   "notice-type": "cn-standard",
+   "publication-number": "832779-2026",
+   "submission-url-lot": [
+    "https://www.publicprocurement.be/supplier/enterprises/0/tendering-workspaces/publication-workspace-detail/289e72cd-313e-4c30-84e1-4ae51c925a90/general"
+   ],
+   "document-url-lot": [
+    "https://www.publicprocurement.be/publication-workspaces/289e72cd-313e-4c30-84e1-4ae51c925a90/documents"
+   ],
+   "official-language": [
+    "FRA",
+    "NLD"
+   ],
+   "publication-date": "2026-12-01+01:00",
+   "buyer-city": {
+    "mul": [
+     "Bruxelles"
+    ]
+   },
+   "place-of-performance": [
+    "BEL",
+    "BEL"
+   ],
+   "title-proc": {
+    "fra": "Sécurité de l'information : une équipe composée d'un RSSI, d'un expert en sécurité et d'un ingénieur en sécurité",
+    "nld": "Informatieveiligheid: team van een CISO, een Security Expert en een Security Engineer"
+   },
+   "duration-period-value-lot": [
+    "4"
+   ],
+   "framework-agreement-lot": [
+    "fa-wo-rc"
+   ],
+   "buyer-country": [
+    "BEL"
+   ],
+   "duration-period-unit-lot": [
+    "YEAR"
+   ],
+   "description-lot": {
+    "fra": [
+     "Services en matière de sécurité de l'information, fournis en régie par une équipe composée de trois profils : un RSSI, un expert en sécurité et un ingénieur en sécurité. Les prescriptions techniques figurent dans la partie 2. Objectif : définir et mettre en œuvre la politique de sécurité de l'information du RSVZ, démontrer la conformité aux réglementations et normes applicables et garantir la continuité de la fonction de sécurité de l'information."
+    ],
+    "nld": [
+     "Diensten inzake informatieveiligheid, verleend in regie door een team van drie profielen: een CISO, een Security Expert en een Security Engineer. De technische voorschriften zijn opgenomen in deel 2. Doelstelling: het informatieveiligheidsbeleid van het RSVZ bepalen en uitvoeren, de conformiteit met de toepasselijke regelgeving en normen aantonen en de continuïteit van de informatieveiligheidsfunctie verzekeren."
+    ]
+   },
+   "deadline-receipt-tender-time-lot": [
+    "10:00:00+01:00"
+   ],
+   "procedure-type": "open",
+   "classification-cpv": [
+    "72000000",
+    "72000000"
+   ],
+   "contract-nature": [
+    "services",
+    "services"
+   ],
+   "buyer-name": {
+    "fra": [
+     "Institut national d'assurances sociales pour travailleurs indépendants"
+    ],
+    "nld": [
+     "Rijksinstituut voor de sociale verzekeringen der zelfstandigen"
+    ]
+   },
+   "buyer-internet-address": [
+    "http://www.rsvz-inasti.fgov.be/"
+   ],
+   "notice-title": {
+    "nld": "België – IT-diensten: adviezen, softwareontwikkeling, internet en ondersteuning – Informatieveiligheid: team van een CISO, een Security Expert en een Security Engineer",
+    "fra": "Belgique – Services de technologies de l'information, conseil, développement de logiciels, internet et appui – Sécurité de l'information : une équipe composée d'un RSSI, d'un expert en sécurité et d'un ingénieur en sécurité",
+    "eng": "Belgium – IT services: consulting, software development, Internet and support – Sécurité de l'information : une équipe composée d'un RSSI, d'un expert en sécurité et d'un ingénieur en sécurité"
+   },
+   "title-lot": {
+    "fra": [
+     "Diensten inzake informatieveiligheid"
+    ],
+    "nld": [
+     "Informatieveiligheid: team van een CISO, een Security Expert en een Security Engineer"
+    ]
+   },
+   "description-proc": {
+    "fra": "Services en matière de sécurité de l'information, fournis en régie par une équipe composée de trois profils : un RSSI, un expert en sécurité et un ingénieur en sécurité. Les prescriptions techniques figurent dans la partie 2. Objectif : définir et mettre en œuvre la politique de sécurité de l'information du RSVZ, démontrer la conformité aux réglementations et normes applicables et garantir la continuité de la fonction de sécurité de l'information.",
+    "nld": "Diensten inzake informatieveiligheid, verleend in regie door een team van drie profielen: een CISO, een Security Expert en een Security Engineer. De technische voorschriften zijn opgenomen in deel 2. Doelstelling: het informatieveiligheidsbeleid van het RSVZ bepalen en uitvoeren, de conformiteit met de toepasselijke regelgeving en normen aantonen en de continuïteit van de informatieveiligheidsfunctie verzekeren."
+   }
+  },
+  {
+   "deadline-receipt-tender-date-lot": [
+    "2027-01-12+01:00"
+   ],
+   "notice-type": "cn-standard",
+   "publication-number": "863871-2026",
+   "selection-criterion-description-lot": {
+    "fra": [
+     "Agréments délivrés par les éditeurs Fortinet et Stormshield justifiant que le candidat est autorisé à commercialiser, maintenir et supporter les licences, abonnements et matériels proposés dans le cadre du présent marché",
+     "Déclaration indiquant les effectifs moyens annuels du candidat et l'importance du personnel d'encadrement pour chacune des trois dernières années",
+     "Formulaire Dc1 joint au dossier de consultation, accompagné en cas de co-traitance, du pouvoir du/des cotraitant(s) habilitant le mandataire à signer les pièces du contrat (modèle joint au dossier de la consultation) ;Copie du ou des jugements prononcés, si le candidat est en redressement judiciaire",
+     "Liste des principales prestations effectuées au cours des trois dernières années, indiquant le montant, la date et le destinataire. Elles sont prouvées par des attestations du destinataire ou, à défaut, par une déclaration du candidat"
+    ]
+   },
+   "submission-url-lot": [
+    "https://www.marches-publics.info/mpiaws/index.cfm?fuseaction=demat.termes&amp;IDM=1914446"
+   ],
+   "document-url-lot": [
+    "https://www.marches-publics.info/mpiaws/index.cfm?fuseaction=dematEnt.login&amp;type=DCE&amp;IDM=1914446"
+   ],
+   "selection-criterion-lot": [
+    "slc-suit-auth-mbrshp",
+    "slc-abil-staff-yrly-avg-mp",
+    "slc-stand-other",
+    "slc-abil-ref-services"
+   ],
+   "official-language": [
+    "FRA"
+   ],
+   "publication-date": "2026-12-11+01:00",
+   "buyer-city": {
+    "mul": [
+     "Laval"
+    ]
+   },
+   "place-of-performance": [
+    "FRG03",
+    "FRA",
+    "FRG03",
+    "FRA"
+   ],
+   "title-proc": {
+    "fra": "Maintenance des solutions Fortinet et Stormshield et prestations associées"
+   },
+   "term-performance-lot": {
+    "fra": [
+     "Aucune clause de garantie financière prévue. Le contrat prévoit le versement d'une avance, avec obligation de constituer une garantie à première demande en contrepartie. Les prix sont révisables par ajustement. Le paiement des prestations se fera dans le respect du délai global de paiement de 30 jours. La consultation comporte des conditions d'exécution à caractère environnemental détaillées au cahier des charges"
+    ]
+   },
+   "duration-period-value-lot": [
+    "48"
+   ],
+   "framework-agreement-lot": [
+    "fa-wo-rc"
+   ],
+   "buyer-country": [
+    "FRA"
+   ],
+   "duration-period-unit-lot": [
+    "MONTH"
+   ],
+   "description-lot": {
+    "fra": [
+     "La présente consultation concerne la maintenance des solutions Fortinet et Stormshield et les prestations associées. La procédure de passation utilisée est l'appel d'offres ouvert. Elle est soumise aux dispositions des articles L. 2124-2, R. 2124-2 1° et R. 2161-2 à R. 2161-5 du Code de la commande publique. L'accord-cadre avec minimum et maximum est passé en application des articles L2125-1 1°, R.2162-1 à R.2162-6, R.2162-13 et R. 2162-14 du Code de la commande publique. Il donnera lieu à l'émission de bons de commande. L'accord-cadre est conclu pour une durée de 4 ans à compter de la date de notification du contrat, prévue à titre indicatif, vers le 24 février 2027. Les montants minimum et maximum HT pour la durée de l'accord-cadre sont fixés à : 400 000,00 euro(s) / 1 000 000,00 euro(s)"
+    ]
+   },
+   "deadline-receipt-tender-time-lot": [
+    "12:00:00+01:00"
+   ],
+   "procedure-type": "open",
+   "classification-cpv": [
+    "72268000",
+    "72267100",
+    "72268000",
+    "72267100"
+   ],
+   "contract-nature": [
+    "services",
+    "services"
+   ],
+   "buyer-name": {
+    "fra": [
+     "Conseil Départemental de la Mayenne"
+    ]
+   },
+   "buyer-internet-address": [
+    "http://www.lamayenne.fr"
+   ],
+   "notice-title": {
+    "nld": "Frankrijk – Leveren van software – Maintenance des solutions Fortinet et Stormshield et prestations associées",
+    "fra": "France – Services de fourniture de logiciels – Maintenance des solutions Fortinet et Stormshield et prestations associées",
+    "eng": "France – Software supply services – Maintenance des solutions Fortinet et Stormshield et prestations associées"
+   },
+   "title-lot": {
+    "fra": [
+     "Maintenance des solutions Fortinet et Stormshield et prestations associées"
+    ]
+   },
+   "description-proc": {
+    "fra": "La présente consultation concerne la maintenance des solutions Fortinet et Stormshield et les prestations associées. La procédure de passation utilisée est l'appel d'offres ouvert. Elle est soumise aux dispositions des articles L. 2124-2, R. 2124-2 1° et R. 2161-2 à R. 2161-5 du Code de la commande publique. L'accord-cadre avec minimum et maximum est passé en application des articles L2125-1 1°, R.2162-1 à R.2162-6, R.2162-13 et R. 2162-14 du Code de la commande publique. Il donnera lieu à l'émission de bons de commande. L'accord-cadre est conclu pour une durée de 4 ans à compter de la date de notification du contrat, prévue à titre indicatif, vers le 24 février 2027. Les montants minimum et maximum HT pour la durée de l'accord-cadre sont fixés à : 400 000,00 euro(s) / 1 000 000,00 euro(s)"
+   }
+  }
+ ],
+ "totalNoticeCount": 2,
+ "iterationNextToken": null,
+ "timedOut": false
+}

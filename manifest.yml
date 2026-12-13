@@ -1,0 +1,137 @@
+app:
+  id: ari:cloud:ecosystem::app/REPLACE-WITH-forge-register
+  runtime:
+    name: nodejs22.x
+modules:
+  jira:projectPage:
+    - key: eu-tenders-page
+      title: EU Tenders
+      resource: main
+      render: native
+      resolver:
+        function: resolver
+  rovo:agent:
+    - key: eu-tenders-agent
+      name: EU Tenders
+      description: Finds EU public tenders that fit your company on TED, briefs a notice with a go/no-go checklist, and tracks the bids you chase as Jira issues.
+      prompt: resource:prompts;agent.md
+      conversationStarters:
+        - Find open IT tenders in Belgium and Luxembourg
+        - Brief me on TED notice 863871-2026
+        - Show this project's tender shortlist
+        - Track the two best tenders as Jira issues
+      actions:
+        - search-tenders
+        - tender-brief
+        - project-shortlist
+        - create-tender-issues
+  action:
+    - key: search-tenders
+      name: Search EU tenders
+      function: searchTenders
+      actionVerb: GET
+      description: |
+        Search open public tenders (contract notices) on TED, the EU's official tenders journal, by CPV codes,
+        keywords and buyer countries. Returns the best matches ranked by fit, with deadline, buyer and TED link.
+      inputs:
+        cpv:
+          title: CPV codes
+          type: string
+          required: false
+          description: "Comma-separated CPV codes, 2 to 8 digits, e.g. 72000000, 48 (IT services, software)"
+        keywords:
+          title: Keywords
+          type: string
+          required: false
+          description: "Comma-separated keywords searched in the full notice text, e.g. cybersecurity, penetration test"
+        countries:
+          title: Buyer countries
+          type: string
+          required: false
+          description: "Comma-separated country codes, e.g. BE, NL, LU (empty = all countries)"
+        minDays:
+          title: Minimum days left
+          type: integer
+          required: false
+          description: "Only tenders whose deadline is at least this many days away (default 7)"
+    - key: tender-brief
+      name: Brief a tender notice
+      function: tenderBrief
+      actionVerb: GET
+      description: |
+        Read one TED notice and return its key facts (buyer, value, procedure, lots, duration, deadline, languages,
+        selection and award criteria, document and submission links) and a go/no-go checklist built from them.
+      inputs:
+        publicationNumber:
+          title: TED publication number
+          type: string
+          required: true
+          description: "The notice's publication number, e.g. 863871-2026"
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: "Optional Jira project key; its saved profile is used to score the fit"
+    - key: project-shortlist
+      name: Get the project's tender shortlist
+      function: projectShortlist
+      actionVerb: GET
+      description: |
+        Return the latest tender shortlist of a Jira project (its saved search profile, the newest matches and which
+        ones are already tracked as issues).
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: "The Jira project key, e.g. BID"
+    - key: create-tender-issues
+      name: Track tenders as Jira issues
+      function: createTenderIssues
+      actionVerb: CREATE
+      description: |
+        Create one Jira issue per TED notice, with the submission deadline as due date and the go/no-go checklist in
+        the description. Notices already tracked in the project are skipped.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: "The Jira project key"
+        publicationNumbers:
+          title: TED publication numbers
+          type: string
+          required: true
+          description: "Comma-separated publication numbers, e.g. 863871-2026, 861177-2026"
+  scheduledTrigger:
+    - key: daily-watch
+      function: dailyWatch
+      interval: day
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: searchTenders
+      handler: index.searchTendersAction
+    - key: tenderBrief
+      handler: index.tenderBriefAction
+    - key: projectShortlist
+      handler: index.projectShortlistAction
+    - key: createTenderIssues
+      handler: index.createTenderIssuesAction
+    - key: dailyWatch
+      handler: index.dailyWatch
+      timeoutSeconds: 900
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+  - key: prompts
+    path: prompts
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - storage:app
+  external:
+    fetch:
+      backend:
+        - address: api.ted.europa.eu

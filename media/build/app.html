@@ -1,0 +1,194 @@
+<!doctype html>
+<!-- Static replica of the EU Tenders project page (src/frontend/index.jsx), the Jira issue it creates and the Rovo
+     actions, fed with REAL output of the app's engine on live TED data (data.js, made by snapshot.mjs).
+     Used only to render the preview video and screenshots without an Atlassian site. Neutral frame, no Atlassian logos. -->
+<html><head><meta charset="utf-8"><title>EU Tenders</title>
+<style>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px/20px -apple-system,"Segoe UI","Liberation Sans",Arial,sans-serif;color:#172B4D;background:#fff;overflow:hidden}
+.top{height:48px;border-bottom:1px solid #DCDFE4;display:flex;align-items:center;padding:0 16px;gap:16px}
+.top .search{width:360px;height:32px;border:1px solid #B7B9BE;border-radius:4px;color:#626F86;padding:6px 10px;font-size:13px}
+.top .dot{width:24px;height:24px;border-radius:50%;background:#DCDFE4;margin-left:auto}
+.wrap{display:flex;height:calc(100vh - 48px)}
+.side{width:232px;border-right:1px solid #DCDFE4;padding:16px 8px;color:#44546F;flex:none}
+.side .proj{display:flex;gap:8px;align-items:center;padding:4px 8px 16px;font-weight:600;color:#172B4D}
+.side .proj i{width:24px;height:24px;border-radius:4px;background:#1D7AFC;display:inline-block}
+.side .it{padding:6px 8px;border-radius:4px;margin:2px 0}
+.side .it.sel{background:#E9F2FF;color:#0C66E4;font-weight:600}
+.side .h{font-size:11px;font-weight:700;text-transform:uppercase;padding:14px 8px 4px;color:#626F86}
+.main{flex:1;overflow:hidden;scroll-behavior:smooth;padding:20px 32px;position:relative}
+.crumb{color:#626F86;font-size:13px;margin-bottom:6px}
+h1{font-size:24px;line-height:28px;margin:0 0 16px;font-weight:600}
+.stack>*{margin-bottom:14px}
+label{display:block;font-size:12px;font-weight:600;color:#626F86;margin-bottom:4px}
+.tf{width:240px;height:36px;border:2px solid #DCDFE4;border-radius:3px;padding:6px 8px;background:#F7F8F9}
+.row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:3px;font-weight:500;background:#F1F2F4;color:#44546F;border:0;font:inherit;font-weight:500;cursor:pointer;position:relative}
+.btn.primary{background:#0C66E4;color:#fff}.btn.subtle{background:transparent}
+.btn.warning{background:#F8E6A0;color:#172B4D}
+.btn.dis{opacity:.45}
+.btn.press{outline:3px solid #FCA700;outline-offset:2px}
+textarea{width:100%;height:150px;border:2px solid #DCDFE4;border-radius:3px;background:#F7F8F9;font:12px/17px "Liberation Mono",monospace;padding:8px;color:#172B4D;resize:none}
+.msg{border-radius:3px;padding:12px 16px 12px 44px;position:relative}
+.msg:before{content:"";position:absolute;left:14px;top:13px;width:18px;height:18px;border-radius:50%}
+.msg.success{background:#DCFFF1}.msg.success:before{background:#22A06B}
+.msg.info{background:#E9F2FF}.msg.info:before{background:#1D7AFC}
+.loz{display:inline-block;padding:0 4px;border-radius:3px;font-size:11px;font-weight:700;text-transform:uppercase;line-height:16px;white-space:nowrap}
+.removed{background:#FFECEB;color:#AE2E24}.removed.bold{background:#C9372C;color:#fff}
+.moved{background:#FFF7D6;color:#7F5F01}.new{background:#F3F0FF;color:#5E4DB2}.default{background:#F1F2F4;color:#44546F}.success{background:#DCFFF1;color:#216E4E}
+h3{font-size:16px;margin:0;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{text-align:left;color:#626F86;font-weight:600;border-bottom:2px solid #DCDFE4;padding:6px 8px;font-size:12px}
+td{border-bottom:1px solid #F1F2F4;padding:7px 8px;vertical-align:top}
+td a{color:#0C66E4;text-decoration:none}
+td.why{max-width:560px}
+td:nth-child(3){white-space:nowrap}
+tr.hl td{background:#FFFBEA}
+.chk{display:inline-flex;align-items:center;gap:6px;color:#172B4D}.chk i{width:14px;height:14px;border:2px solid #758195;border-radius:2px;display:inline-block}
+.chk.on i{background:#0C66E4;border-color:#0C66E4}
+.foot{color:#44546F;font-size:13px}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid #DCDFE4;border-top-color:#0C66E4;border-radius:50%;animation:r .8s linear infinite;vertical-align:middle}
+@keyframes r{to{transform:rotate(360deg)}}
+/* issue view */
+.issue{max-width:860px}.issue .key{color:#626F86;font-size:13px}.issue h2{font-size:22px;margin:4px 0 14px;font-weight:600}
+.issue .sec{font-weight:600;margin:14px 0 6px}.issue code{background:#F1F2F4;padding:1px 4px;border-radius:3px;font-size:13px}
+.issue .meta{display:flex;gap:8px;margin:8px 0}
+.issue ul{margin:6px 0;padding-left:22px}.issue li{margin:3px 0}
+/* tools panel */
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{border:1px solid #DCDFE4;border-radius:6px;padding:14px 16px}
+.card h4{margin:0 0 6px;font-size:14px}.card .sub{color:#626F86;font-size:12px;margin-bottom:8px}
+pre{margin:0;font:12px/17px "Liberation Mono",monospace;white-space:pre-wrap;color:#172B4D}
+.tool{display:flex;gap:8px;align-items:baseline;margin:6px 0}.tool code{white-space:nowrap;font:12px "Liberation Mono",monospace;background:#F1F2F4;padding:1px 5px;border-radius:3px}
+.tf{width:auto;min-width:150px}
+.brief{border-radius:3px;padding:14px 18px;background:#FFF7D6;margin-bottom:14px}.brief.info{background:#E9F2FF}
+.brief h4{margin:0 0 8px;font-size:15px}.brief .f{margin:2px 0;font-size:13px}.brief .c{display:flex;gap:8px;margin:4px 0;font-size:13px;align-items:baseline}
+.chat{max-width:980px}.bubble{border-radius:10px;padding:10px 14px;margin:10px 0;max-width:80%}
+.bubble.me{background:#0C66E4;color:#fff;margin-left:auto;width:fit-content}
+.act{border:1px solid #DCDFE4;border-radius:6px;padding:10px 14px;margin:8px 0;background:#F7F8F9}
+.act .h{font-size:12px;color:#626F86;margin-bottom:6px}
+td.tt{max-width:430px}td.tt small{color:#626F86;display:block}td.tt .sb{color:#0C66E4;font-size:12px;font-weight:500}
+.issue .task{display:flex;gap:8px;margin:5px 0;align-items:baseline}.issue .task i{width:14px;height:14px;border:2px solid #758195;border-radius:3px;flex:none;position:relative;top:2px}
+.issue .task i.done{background:#22A06B;border-color:#22A06B}
+.issue h2{line-height:28px}.lab{display:inline-block;background:#F1F2F4;border-radius:3px;padding:0 6px;font-size:12px;margin:2px 2px 0 0}
+.side2{width:260px;border-left:1px solid #DCDFE4;padding:12px 16px;font-size:13px}.side2 .k{color:#626F86;font-size:12px;margin-top:10px}
+/* caption bar for the video */
+#cap{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);max-width:82%;background:rgba(9,30,66,.88);color:#fff;font-size:22px;line-height:30px;padding:10px 20px;border-radius:8px;text-align:center;display:none;z-index:9}
+#title{position:fixed;inset:0;background:#fff;display:none;z-index:8;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+#title h1{font-size:44px;line-height:52px;margin:18px 0 10px}#title p{font-size:20px;color:#44546F;margin:4px}
+#cursor{position:fixed;width:22px;height:22px;border-radius:50%;background:rgba(252,167,0,.55);border:2px solid #FCA700;z-index:7;pointer-events:none;transition:left .6s ease,top .6s ease;display:none}
+</style></head><body>
+<div class="top"><div style="font-weight:700;color:#44546F">Your site</div><div class="search">Search</div><div class="dot"></div></div>
+<div class="wrap">
+ <div class="side">
+  <div class="proj"><i></i>Bids</div>
+  <div class="it">Summary</div><div class="it">Board</div><div class="it">List</div><div class="it">Calendar</div>
+  <div class="h">Apps</div><div class="it sel" id="navApp">EU Tenders</div>
+ </div>
+ <div class="main" id="main"></div>
+</div>
+<div id="cap"></div><div id="title"></div><div id="cursor"></div>
+<script src="data.js"></script>
+<script>
+// Replica of src/frontend/index.jsx (UI Kit page), fed with REAL output of the app's engine on live TED data
+// (data.js, made by snapshot.mjs). Only for rendering the preview video and screenshots outside Jira.
+const D = window.ET;
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const BAND = { strong: 'success', possible: 'moved', weak: 'default' };
+const STATUS = { ok: 'success', flag: 'removed', check: 'default' };
+const money = (v) => { if (!v || !v.amount) return '—'; const a = v.amount; return `${v.currency || 'EUR'} ${a >= 1e6 ? (a / 1e6).toFixed(a >= 1e7 ? 0 : 1) + ' M' : a >= 1e3 ? Math.round(a / 1e3) + ' k' : Math.round(a)}`; };
+const list = (v) => (Array.isArray(v) ? v.join(', ') : v || '');
+const PRESETS = [['it', 'IT services · Benelux'], ['cy', 'Cybersecurity · BE/FR/LU'], ['tr', 'Translation · EU institutions & BE']];
+const st = { form: { cpv: '', keywords: '', countries: '', minDays: '7' }, results: null, picked: {}, brief: null, busy: false, msg: null, auto: false, keys: {}, hl: -1, saved: null };
+function page() {
+  const f = st.form, r = st.results;
+  let h = `<div class="crumb">Projects / Bids / Apps</div><h1>EU Tenders</h1><div class="stack">
+  <div>Open EU public tenders from TED that fit your company, ranked by fit, tracked as Jira issues due on the submission deadline. CPV codes can be short (72 = all IT services). Countries are the buyer's (BE, NL, FR…).</div>
+  <div class="row">${PRESETS.map(([k, l]) => `<button class="btn subtle" id="p-${k}">${l}</button>`).join('')}</div>
+  <div class="row"><div><label>CPV codes</label><div class="tf" style="width:200px">${esc(f.cpv) || '<span style="color:#8590A2">72000000, 48</span>'}</div></div>
+   <div><label>Keywords</label><div class="tf" style="width:420px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(f.keywords) || '<span style="color:#8590A2">cybersecurity, penetration test</span>'}</div></div>
+   <div><label>Buyer countries</label><div class="tf" style="width:140px">${esc(f.countries)}</div></div>
+   <div><label>Min. days left</label><div class="tf" style="width:100px;min-width:0">${esc(f.minDays)}</div></div></div>
+  <div class="row" style="align-items:center"><button class="btn primary" id="bSearch">Search TED</button><button class="btn" id="bSave">Save and watch daily</button>
+   <span class="chk${st.auto ? ' on' : ''}" id="cAuto"><i></i>Daily watch creates issues for new strong fits (≥ 60)</span>${st.busy ? '<span class="spin"></span>' : ''}</div>`;
+  if (st.saved) h += `<div class="foot" style="font-size:12px">Watching since ${st.saved.savedAt.slice(0, 10)}: CPV ${list(st.saved.cpv) || '—'} · keywords ${esc(list(st.saved.keywords))} · ${list(st.saved.countries) || 'all countries'}</div>`;
+  if (st.msg) h += `<div class="msg ${st.msg.a}">${esc(st.msg.t)}</div>`;
+  if (st.brief) {
+    const b = st.brief;
+    h += `<div class="brief ${b.flags >= 2 ? '' : 'info'}" id="brief"><h4>Go/no-go brief: ${esc(b.title.slice(0, 90))}</h4>
+    ${b.facts.filter(([k]) => !['Documents', 'Submit at', 'Notice', 'Title'].includes(k)).map(([k, v]) => `<div class="f"><b>${esc(k)}:</b> ${esc(v)}</div>`).join('')}
+    <div class="f"><b>Documents · Submit at:</b> <a style="color:#0C66E4">publicprocurement.be</a> (links kept in the brief and the issue)</div>
+    <h4 style="margin-top:10px">Checklist · ${b.flags} flag(s) · first read: ${esc(b.verdict)}</h4>
+    ${b.checks.map((c) => `<div class="c"><span class="loz ${STATUS[c.status]}">${c.status}</span><span>${esc(c.item)}: ${esc(c.note.replace(/https?:\/\/\S+/, 'the documents link'))}</span></div>`).join('')}
+    <div class="foot" style="font-size:12px;margin-top:6px">${esc(b.disclaimer)}</div>
+    <div class="row" style="margin-top:8px"><button class="btn primary" id="bTrack1">Track as Jira issue</button><button class="btn subtle">Close</button></div></div>`;
+  }
+  if (r) {
+    const ids = Object.keys(st.picked).filter((k) => st.picked[k]);
+    const strong = r.notices.filter((n) => !st.keys[n.id] && n.fit.band === 'strong').length;
+    h += `<h3 id="res">${r.total} open tender(s) on TED · showing ${r.notices.length} · searched ${r.searchedAt.slice(0, 16).replace('T', ' ')} UTC</h3>
+    <div class="row"><button class="btn primary${ids.length ? '' : ' dis'}" id="bTrackSel">Track ${ids.length} selected as Jira issues</button><button class="btn${strong ? '' : ' dis'}">Track all ${Math.min(8, strong)} strong fits</button></div>
+    <table><tr><th></th><th>Fit ↓</th><th>Deadline</th><th>Tender</th><th>Buyer</th><th>Est. value</th><th>Jira</th></tr>
+    ${r.notices.slice(0, 9).map((n, i) => `<tr class="${i === st.hl ? 'hl' : ''}" id="r${i}"><td>${st.keys[n.id] ? '' : `<span class="chk${st.picked[n.id] ? ' on' : ''}"><i></i></span>`}</td>
+     <td><span class="loz ${BAND[n.fit.band]}${n.fit.band === 'strong' ? ' bold' : ''}" title="${esc(n.fit.reasons.join('; '))}">${n.fit.score}</span>${i === st.hl ? `<div style="font-size:11px;color:#44546F;max-width:170px;margin-top:4px">${esc(n.fit.reasons.join('; '))}</div>` : ''}</td>
+     <td>${n.deadline ? n.deadline.slice(0, 10) + ' · ' + n.daysLeft + ' d' : '—'}</td>
+     <td class="tt"><a>${esc(n.title.length > 95 ? n.title.slice(0, 92) + '…' : n.title)}</a><small>${esc(n.cpvLabel || '')}${n.lots > 1 ? ' · ' + n.lots + ' lots' : ''}</small><span class="sb" id="b${i}">Go/no-go brief</span></td>
+     <td>${esc((n.buyer || '—').slice(0, 48))} (${n.country})</td><td>${money(n.value)}</td>
+     <td>${st.keys[n.id] ? `<span class="loz success">${st.keys[n.id]}</span>` : ''}</td></tr>`).join('')}
+    </table><div class="foot"><b>Data:</b> TED Search API (Publications Office of the EU), contract notices with a future deadline. Ask the EU Tenders agent in Rovo to brief a notice or draft a go/no-go.</div>`;
+  }
+  return h + '</div>';
+}
+function adf(n) {
+  if (n.type === 'text') { let t = esc(n.text.replace(/(https?:\/\/\S{40})\S+/g, '$1…')); for (const m of n.marks || []) { if (m.type === 'strong') t = `<b>${t}</b>`; if (m.type === 'link') t = `<a style="color:#0C66E4">${t.length > 80 ? t.slice(0, 77) + '…' : t}</a>`; } return t; }
+  const inner = (n.content || []).map(adf).join('');
+  if (n.type === 'taskItem') return `<div class="task"><i class="${n.attrs.state === 'DONE' ? 'done' : ''}"></i><span>${inner}</span></div>`;
+  return { doc: inner, paragraph: `<p>${inner}</p>`, bulletList: `<ul>${inner}</ul>`, listItem: `<li>${inner.replace(/^<p>|<\/p>$/g, '')}</li>`, taskList: `<div>${inner}</div>` }[n.type] ?? inner;
+}
+function issuePage(i) {
+  const is = D.issues[i], f = is.fields;
+  const d = JSON.parse(JSON.stringify(f.description));
+  d.content = d.content.filter((c) => !(c.type === 'paragraph' && c.content[0].text === 'Description: '));
+  return `<div class="crumb">Projects / Bids / ${is.key}</div><div style="display:flex;gap:20px"><div class="issue" style="flex:1"><div class="key">Task · ${is.key}</div><h2>${esc(f.summary)}</h2>
+  <div class="sec">Description</div>${adf(d)}</div>
+  <div class="side2"><div class="k">Status</div><span class="loz default">To Do</span><div class="k">Due date</div><b id="due">${f.duedate}</b>
+   <div class="k">Labels</div>${f.labels.map((l) => `<span class="lab">${l}</span>`).join('')}<div class="k">Reporter</div>You</div></div>`;
+}
+function agentPage(step) {
+  const a = D.agent;
+  let h = `<div class="crumb">Rovo · Chat · Agents</div><h1>EU Tenders agent</h1><div class="chat">
+  <div class="bubble me">${esc(a.searchQuery)}</div>
+  <div class="act"><div class="h">Action <b>search-tenders</b> (GET) · cpv "72, 48" · countries "BE, LU" · real output:</div><pre>${esc(a.searchOut.split('\n').slice(0, 4).join('\n').replace(/ · https:\S+/g, ''))}\n…</pre></div>`;
+  if (step >= 2) h += `<div class="bubble me">${esc(a.briefQuery)}</div>
+  <div class="act"><div class="h">Action <b>tender-brief</b> (GET) · publicationNumber "${D.brief.id}" · real output (checklist part):</div><pre>${esc(a.briefOut.split('\n').filter((l) => /^[✔⚠☐]|^Go\/no-go/.test(l)).join('\n').replace(/: https:\S+/g, ''))}</pre></div>`;
+  if (step >= 3) h += `<div class="act"><div class="h">Action <b>create-tender-issues</b> uses the <b>CREATE</b> verb: Rovo asks you to confirm before any issue is written.</div></div>`;
+  return h + '</div>';
+}
+let view = 'page';
+function render(v = view, arg) { view = v; document.getElementById('main').innerHTML = v === 'issue' ? issuePage(arg) : v === 'agent' ? agentPage(arg) : page(); document.getElementById('navApp').textContent = v === 'agent' ? 'EU Tenders' : 'EU Tenders'; }
+const P = { cpv: '', keywords: list(D.preset.keywords), countries: D.preset.countries, minDays: String(D.preset.minDays) };
+const S = {
+  empty() { Object.assign(st, { form: { cpv: '', keywords: '', countries: '', minDays: '7' }, results: null, brief: null, msg: null }); render('page'); },
+  preset() { st.form = { ...P }; render('page'); },
+  busy() { st.busy = true; render('page'); },
+  results() { Object.assign(st, { busy: false, results: D.search }); render('page'); },
+  hl(i) { st.hl = i; render('page'); },
+  brief() { st.hl = -1; st.brief = D.brief; render('page'); },
+  track1() { const c = D.c1.created[0]; st.keys[c.id] = c.key; st.brief = null; st.msg = { a: 'success', t: `Created 1 issue(s): ${c.key}, due on the submission deadline.` }; render('page'); },
+  pick() { for (const c of D.c2.created) st.picked[c.id] = true; st.msg = null; render('page'); },
+  track2() { for (const c of D.c2.created) { st.keys[c.id] = c.key; delete st.picked[c.id]; } st.msg = { a: 'success', t: `Created ${D.c2.created.length} issue(s): ${D.c2.created.map((c) => c.key).join(', ')}, due on the submission deadline.` }; render('page'); },
+  again() { const s = D.again.skipped[0]; st.msg = { a: 'success', t: `Created 0 issue(s), due on the submission deadline. Already tracked: ${s.id} (${s.key}).` }; render('page'); },
+  issue(i) { render('issue', i); },
+  auto() { st.auto = true; st.msg = null; render('page'); },
+  save() { st.saved = D.saved; st.msg = { a: 'success', t: `Saved. EU Tenders checks TED every day for this project and creates issues for new tenders with fit ≥ ${D.saved.minScore}.` }; render('page'); },
+  agent(n) { render('agent', n); },
+};
+window.S = S; window.st = st;
+window.cap = (t) => { const c = document.getElementById('cap'); c.style.display = t ? 'block' : 'none'; c.textContent = t || ''; };
+window.title = (html) => { const e = document.getElementById('title'); e.style.display = html ? 'flex' : 'none'; e.innerHTML = html || ''; };
+window.press = (id) => { const b = document.getElementById(id); if (!b) return; const r = b.getBoundingClientRect(); const c = document.getElementById('cursor'); c.style.display = 'block'; c.style.left = (r.left + r.width / 2 - 11) + 'px'; c.style.top = (r.top + r.height / 2 - 11) + 'px'; b.classList.add('press'); };
+window.scrollToId = (id, off = 70) => { const m = document.getElementById('main'), h = document.getElementById(id); if (h) m.scrollTop = h.offsetTop - off; };
+window.nocursor = () => { document.getElementById('cursor').style.display = 'none'; };
+S.empty();
+</script></body></html>
