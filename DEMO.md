@@ -1,5 +1,7 @@
 # Demo video: one take, about 2:40 (limit: under 5 min)
 
+> **14 Dec 2026: follow VIDEO.md instead** (dry run and take in two different projects, so the take shows "Created", not "Already tracked"; captions include the Forge call-out; a no-Rovo captions file). This file is kept for reference.
+
 Same rules as Sunset Radar's DEMO.md: under 5 minutes, public on YouTube, shows the app working, no third-party
 trademarks or copyrighted music, English. **No voice needed**: record silently, then upload `video/captions.srt`
 in YouTube Studio → *Subtitles* → *Upload file* → "With timing". Or speak in your own words from the cues.

@@ -4,7 +4,7 @@ Public tenders across Europe appear on TED every day. Bid teams find them by e-m
 
 2
 00:00:15,000 --> 00:00:35,000
-EU Tenders: your CPV codes, keywords and countries. A live search of open notices, ranked by fit.
+EU Tenders, for bid and sales teams: your CPV codes, keywords and countries. A live search of open notices, ranked by fit.
 
 3
 00:00:35,000 --> 00:00:55,000
@@ -31,5 +31,9 @@ Save and watch daily: new strong fits can become issues automatically.
 The same in Rovo: the EU Tenders agent reads the notice and drafts the go/no-go.
 
 9
-00:02:40,000 --> 00:02:45,000
+00:02:40,000 --> 00:02:55,000
+Built on Forge: Jira project page (UI Kit), Rovo agent with 4 actions, a daily scheduled trigger, Forge storage.
+
+10
+00:02:55,000 --> 00:03:00,000
 Data: TED, EU Publications Office. No API key. Not legal advice.

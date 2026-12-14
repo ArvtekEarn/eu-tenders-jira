@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:15,000
+Public tenders across Europe appear on TED every day. Bid teams find them by e-mail and copy deadlines by hand.
+
+2
+00:00:15,000 --> 00:00:35,000
+EU Tenders, for bid and sales teams: your CPV codes, keywords and countries. A live search of open notices, ranked by fit.
+
+3
+00:00:35,000 --> 00:00:55,000
+Every fit score has its reasons. Every row links to the official notice.
+
+4
+00:00:55,000 --> 00:01:25,000
+Go/no-go brief: working days left, language, size, commitment, selection criteria, price weight.
+
+5
+00:01:25,000 --> 00:01:45,000
+One Jira issue per tender, due on the submission deadline.
+
+6
+00:01:45,000 --> 00:02:05,000
+The checklist travels with the issue. A tracked tender is never created twice.
+
+7
+00:02:05,000 --> 00:02:15,000
+Save and watch daily: new strong fits can become issues automatically.
+
+8
+00:02:15,000 --> 00:02:30,000
+Built on Forge: Jira project page (UI Kit), Rovo agent with 4 actions, a daily scheduled trigger, Forge storage.
+
+9
+00:02:30,000 --> 00:02:35,000
+Data: TED, EU Publications Office. No API key. Not legal advice.
