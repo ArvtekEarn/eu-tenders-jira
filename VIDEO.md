@@ -4,21 +4,15 @@ Same rules as Sunset Radar's VIDEO.md (under 5 min, public on YouTube, real app 
 or music, English; re-read 14 Dec 2026). Silent: `video/captions.srt` carries the words, including the Forge call-out.
 Best recorded right after Sunset Radar, same browser setup.
 
-## Before you press record (5 min)
-1. **Two projects.** Dry run in one project, record in **another**: a tender tracked in a project is never created
-   again there, so the take needs a project the dry run didn't touch. For the take, a business project fits the
-   category best: Projects → Create project → Business → Project management → name `Bids`, key `BID` (2 min).
-2. **Dry run (4 min)** in the first project: sidebar *Apps* → **EU Tenders** → **Cybersecurity · BE/FR/LU** →
-   **Search TED** → *Go/no-go brief* on the top row → *Track as Jira issue* → Rovo → *Agents* → **EU Tenders**.
-   Note the **notice number** of the top row (on its TED link, e.g. `863871-2026`): you type it in shot 8. The data
-   is live: the rows change daily, so take the number today. The dry run also fills a 30-minute cache: record within
-   30 minutes. Something red → `forge logs -e production` → send to earn, stop.
-3. **Tab 2:** your site address followed by this:
-   ```
-   /issues/?jql=labels%20%3D%20eu-tenders%20ORDER%20BY%20created%20DESC
-   ```
-4. **Tab 1:** project `BID` → sidebar *Apps* → **EU Tenders**. F11. Stopwatch on the phone. Recorder as for Sunset
-   Radar (`Win + Alt + R` / `Cmd + Shift + 5`).
+## Before you press record (2 min; changed 15 Dec 2026: no dry run, no second project needed)
+The setup is HIS-STEPS step 9 in earn's repo (done together with Sunset Radar's); in short:
+1. Same project as the Sunset Radar take (any project works; a business project fits the category a little better)
+   → sidebar *Apps* → **EU Tenders** → **Cybersecurity · BE/FR/LU** → **Search TED**. **Don't track** anything here.
+   Hover the top row's title and note its **notice number** (end of the TED link, e.g. `863871-2026`): you type it
+   in shot 8. The data is live and the search is cached 30 minutes: record within 30 minutes. Something red →
+   `forge logs -e production` (inside `eu-tenders-jira-main`) → send to earn, stop.
+2. **Tab 2** is the same as for Sunset Radar (issues labelled `sunset-radar` or `eu-tenders`, newest first).
+3. **Tab 1**: the EU Tenders page, F5 (empty page), F11. Stopwatch on the phone. Recorder as for Sunset Radar.
 
 ## Shot by shot
 | # | Until | Do exactly this | Caption shown (in captions.srt) |
@@ -38,7 +32,7 @@ Best recorded right after Sunset Radar, same browser setup.
   (2:35 video). Nothing to re-time.
 - **TED says "rate limit"?** Wait one minute, click *Search TED* again (it is cached after that). In the take this
   shouldn't happen: the dry run filled the cache.
-- **A shot fails?** Record again from the start in another fresh project (or ask earn).
+- **A shot fails?** Record again once from the start in another project (tracked tenders stay tracked in this one).
 
 ## Upload (5 min)
 youtube.com → *Create* → *Upload video* → title:
