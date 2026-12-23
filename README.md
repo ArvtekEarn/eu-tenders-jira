@@ -17,4 +17,4 @@ issues due on the submission deadline. Codegeist 2026 entry (Apps for Business T
 Data: TED Search API, EU Publications Office (reuse allowed under the Commission's reuse policy; check before a
 paid listing). The checklist is built from the notice data only and is not legal advice.
 
-Built with AI coding agents; reviewed by the author. MIT licence.
+Built with AI coding agents. MIT licence.
